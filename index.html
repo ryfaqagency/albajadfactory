@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>باقة رفاق 360 - العرض المتكامل</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- AOS (Animate on Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        ryfaqGreen: '#3E8363',
+                        darkPanel: 'rgba(0, 0, 0, 0.5)',
+                        goldAccent: '#D4AF37'
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #3E8363;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Floating Watermark */
+        .watermark {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 70px;
+            opacity: 0.4;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .watermark:hover {
+            opacity: 1;
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: auto;
+            height: 300px;
+        }
+
+        /* Square Logo Styling with Animation */
+        .logo-square {
+            border-radius: 1.5rem; /* Large rounded corners for a modern square look */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Gradient Overlay for sections */
+        .section-gradient {
+            background: linear-gradient(180deg, rgba(62, 131, 99, 0) 0%, rgba(0, 0, 0, 0.1) 100%);
+        }
+    </style>
+    
+    <!-- 
+    NO SVG USED.
+    NO MERMAID JS USED.
+    Palette: Dark Mode with #3E8363 background.
+    Logo shape changed to square (rounded-2xl) with float animation.
+    Numbers updated as requested.
+    -->
+</head>
+<body class="font-sans selection:bg-white/30">
+
+    <!-- Floating Watermark -->
+    <a href="https://ryfaq.sa/" target="_blank" class="watermark animate-float" title="Visit Ryfaq">
+        <img src="https://i.ibb.co/wZFBB0zZ/file.jpg" alt="Ryfaq Logo Watermark" class="logo-square border border-white/20">
+    </a>
+
+    <!-- Progress Bar -->
+    <div class="fixed top-0 right-0 h-1 bg-white/20 z-[2000] w-full">
+        <div id="scroll-progress" class="h-full bg-white w-0 transition-all duration-150"></div>
+    </div>
+
+    <!-- Hero / Cover Section -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center p-6 relative overflow-hidden section-gradient">
+        <div data-aos="zoom-out" data-aos-duration="1500" class="relative">
+            <img src="https://i.ibb.co/wZFBB0zZ/file.jpg" alt="Ryfaq Logo" class="w-40 h-40 md:w-56 md:h-56 logo-square mb-10 border-4 border-white/10 animate-float">
+            <!-- Subtle glow behind logo -->
+            <div class="absolute inset-0 bg-white/10 blur-3xl -z-10 animate-pulse-slow"></div>
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight drop-shadow-lg" data-aos="fade-up" data-aos-delay="300">
+            باقة رفاق 360
+        </h1>
+        <p class="text-xl md:text-3xl opacity-90 mb-12 max-w-3xl font-light" data-aos="fade-up" data-aos-delay="500">
+            العرض الفني والمالي المتكامل لشركة <span class="font-bold">مصنع خالد البجاد للبلاستيك</span>
+        </p>
+        
+        <div class="animate-bounce mt-8 opacity-60">
+            <span class="text-3xl">↓</span>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-24">
+
+        <!-- Info Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <!-- Ryfaq Data -->
+            <div class="glass-card p-10 relative overflow-hidden" data-aos="fade-right" data-aos-duration="1200">
+                <div class="absolute top-0 right-0 w-2 h-full bg-white/10"></div>
+                <h3 class="text-2xl font-bold mb-8 border-b border-white/20 pb-4 flex items-center gap-3">
+                    <span class="bg-white/10 p-2 rounded-lg">🏢</span> بيانات شركة رفاق
+                </h3>
+                <ul class="space-y-4 text-lg">
+                    <li class="flex flex-col"><span class="text-xs uppercase opacity-50">الشركة</span> <span class="font-semibold">رفاق – Ryfaq Digital Marketing Agency</span></li>
+                    <li class="flex flex-col"><span class="text-xs uppercase opacity-50">السجل التجاري</span> <span class="font-semibold">7050171425</span></li>
+                    <li class="flex flex-col"><span class="text-xs uppercase opacity-50">العنوان</span> <span class="font-semibold">الدمام – حي طيبة</span></li>
+                    <li class="flex flex-col"><span class="text-xs uppercase opacity-50">التواصل</span> <span class="font-bold text-xl tracking-wider text-white">966539186252</span></li>
+                    <li class="flex flex-col"><span class="text-xs uppercase opacity-50">البريد</span> <span class="font-semibold italic">ryfaqagency@gmail.com</span></li>
+                </ul>
+            </div>
+            
+            <!-- Client Data -->
+            <div class="glass-card p-10 relative overflow-hidden" data-aos="fade-left" data-aos-duration="1200">
+                <div class="absolute top-0 left-0 w-2 h-full bg-white/10"></div>
+                <h3 class="text-2xl font-bold mb-8 border-b border-white/20 pb-4 flex items-center gap-3">
+                    <span class="bg-white/10 p-2 rounded-lg">👤</span> بيانات العميل
+                </h3>
+                <ul class="space-y-4 text-lg">
+                    <li class="flex flex-col"><span class="text-xs uppercase opacity-50">العميل</span> <span class="font-semibold text-xl">شركة مصنع خالد البجاد للبلاستيك</span></li>
+                    <li class="flex flex-col"><span class="text-xs uppercase opacity-50">المدينة</span> <span class="font-semibold">الرياض</span></li>
+                    <li class="flex flex-col"><span class="text-xs uppercase opacity-50">المتجر</span> <span class="font-semibold text-white underline underline-offset-4">albajadfactory.com</span></li>
+                    <li class="flex flex-col"><span class="text-xs uppercase opacity-50">الجوال</span> <span class="font-bold text-xl tracking-wider">966510587335</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 1: SEO -->
+        <section class="space-y-10">
+            <div class="text-center" data-aos="zoom-in">
+                <h2 class="text-4xl font-black mb-4">أولاً: تحسين محركات البحث (SEO)</h2>
+                <div class="h-1.5 w-32 bg-white/40 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="glass-card p-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center" data-aos="fade-up">
+                <div class="space-y-6">
+                    <p class="text-2xl font-bold text-white/90">نطاق الخدمات التقنية والفنية:</p>
+                    <ul class="grid grid-cols-1 gap-4">
+                        <li class="flex items-start gap-3 bg-white/5 p-3 rounded-lg border-r-2 border-white/20 hover:bg-white/10 transition-colors" data-aos="fade-right" data-aos-delay="100">
+                            <span class="mt-1">✅</span> إعداد تحليل شامل للموقع الإلكتروني.
+                        </li>
+                        <li class="flex items-start gap-3 bg-white/5 p-3 rounded-lg border-r-2 border-white/20 hover:bg-white/10 transition-colors" data-aos="fade-right" data-aos-delay="200">
+                            <span class="mt-1">✅</span> تهيئة الموقع تقنياً وفنياً للتوافق مع المحركات.
+                        </li>
+                        <li class="flex items-start gap-3 bg-white/5 p-3 rounded-lg border-r-2 border-white/20 hover:bg-white/10 transition-colors" data-aos="fade-right" data-aos-delay="300">
+                            <span class="mt-1">✅</span> تحليل سلوك مستخدم الموقع الإلكتروني.
+                        </li>
+                        <li class="flex items-start gap-3 bg-white/5 p-3 rounded-lg border-r-2 border-white/20 hover:bg-white/10 transition-colors" data-aos="fade-right" data-aos-delay="400">
+                            <span class="mt-1">✅</span> كتابة محتوى عدد 50 منتج + 4 مقالات شهرياً.
+                        </li>
+                        <li class="flex items-start gap-3 bg-white/5 p-3 rounded-lg border-r-2 border-white/20 hover:bg-white/10 transition-colors" data-aos="fade-right" data-aos-delay="500">
+                            <span class="mt-1">✅</span> تنفيذ 100 رابط خلفي (Backlinks) شهرياً.
+                        </li>
+                        <li class="flex items-start gap-3 bg-white/5 p-3 rounded-lg border-r-2 border-white/20 hover:bg-white/10 transition-colors" data-aos="fade-right" data-aos-delay="600">
+                            <span class="mt-1">✅</span> تحسين Google Merchant Center بالكامل.
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-black/30 p-8 rounded-3xl border border-white/10 shadow-inner" data-aos="flip-left" data-aos-duration="1500">
+                    <p class="text-center text-sm mb-6 opacity-60 font-light tracking-widest uppercase">KPIs & Metrics Overview</p>
+                    <div class="chart-container">
+                        <canvas id="seoMetricsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Content -->
+        <section class="space-y-10">
+            <div class="text-center" data-aos="zoom-in">
+                <h2 class="text-4xl font-black mb-4">ثانياً: المحتوى الرقمي والتصاميم</h2>
+                <div class="h-1.5 w-32 bg-white/40 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-10 text-center group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-6xl mb-6 group-hover:scale-125 transition-transform duration-500 animate-float">🖼️</div>
+                    <h4 class="text-2xl font-black mb-3 text-white">24 تصميم جرافيكي</h4>
+                    <p class="opacity-80 leading-relaxed">تنفيذ 12 تصميم سوشيال ميديا و 12 تصميم إعلان منتج أونلاين باحترافية تامة.</p>
+                </div>
+                <div class="glass-card p-10 text-center group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-6xl mb-6 group-hover:scale-125 transition-transform duration-500 animate-float" style="animation-delay: 0.5s;">🎥</div>
+                    <h4 class="text-2xl font-black mb-3 text-white">9 فيديوهات تسويقية</h4>
+                    <p class="opacity-80 leading-relaxed">تعديل ومونتاج فيديوهات قصيرة مع إضافة نصوص تسويقية لتوصيل الرسالة بوضوح.</p>
+                </div>
+                <div class="glass-card p-10 text-center group" data-aos="fade-up" data-aos-delay="500">
+                    <div class="text-6xl mb-6 group-hover:scale-125 transition-transform duration-500 animate-float" style="animation-delay: 1s;">⚙️</div>
+                    <h4 class="text-2xl font-black mb-3 text-white">تطوير مستمر</h4>
+                    <p class="opacity-80 leading-relaxed">قص اللقطات باحترافية وتحرير فيديوهات المتجر لضمان الاتساق البصري التام.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Ads -->
+        <section class="space-y-10">
+            <div class="text-center" data-aos="zoom-in">
+                <h2 class="text-4xl font-black mb-4">ثالثاً: إدارة الحملات الإعلانية</h2>
+                <div class="h-1.5 w-32 bg-white/40 mx-auto rounded-full"></div>
+            </div>
+            <div class="glass-card p-10 space-y-10" data-aos="zoom-out-up">
+                <div class="flex flex-wrap justify-center gap-6">
+                    <span class="px-8 py-3 bg-white/10 rounded-xl font-bold border border-white/20 hover:bg-white hover:text-ryfaqGreen transition-all">LinkedIn</span>
+                    <span class="px-8 py-3 bg-white/10 rounded-xl font-bold border border-white/20 hover:bg-white hover:text-ryfaqGreen transition-all">Instagram</span>
+                    <span class="px-8 py-3 bg-white/10 rounded-xl font-bold border border-white/20 hover:bg-white hover:text-ryfaqGreen transition-all">TikTok</span>
+                    <span class="px-8 py-3 bg-white/10 rounded-xl font-bold border border-white/20 hover:bg-white hover:text-ryfaqGreen transition-all">Google Ads</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-4" data-aos="fade-right">
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-xl">
+                            <span class="text-2xl">🔍</span>
+                            <p>تحليل السوق ودراسة المنافسين والأسعار</p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-xl">
+                            <span class="text-2xl">🏗️</span>
+                            <p>تصميم قسم مخصص للمنتج داخل الموقع</p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-xl">
+                            <span class="text-2xl">📝</span>
+                            <p>إعداد خطة إعلانية شهرية متجددة</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4" data-aos="fade-left">
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-xl">
+                            <span class="text-2xl">⚖️</span>
+                            <p>تنفيذ اختبارات A/B Testing للمحتوى والاستهداف</p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-xl">
+                            <span class="text-2xl">🧬</span>
+                            <p>ربط أدوات التتبع المتقدمة (Pixel) بالكامل</p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-xl">
+                            <span class="text-2xl">📊</span>
+                            <p>تقارير شهرية تتضمن إحصائيات دقيقة وشاملة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Pricing -->
+        <section class="space-y-12 pb-20">
+            <div class="text-center" data-aos="zoom-in">
+                <h2 class="text-4xl font-black mb-4">باقات التعاقد والاستثمار</h2>
+                <div class="h-1.5 w-32 bg-white/40 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="glass-card p-10 border-t-4 border-white/20 text-center flex flex-col justify-between" data-aos="flip-right" data-aos-delay="100">
+                    <div>
+                        <h4 class="text-xl font-bold mb-6 opacity-70">اشتراك 3 شهور</h4>
+                        <div class="mb-6">
+                            <span class="text-5xl font-black">5,000</span>
+                            <span class="text-sm block mt-2 font-bold tracking-widest">ريال سعودي</span>
+                        </div>
+                    </div>
+                    <div class="h-1 w-full bg-white/10 rounded-full mt-6"></div>
+                </div>
+                
+                <div class="glass-card p-10 border-t-4 border-white text-center scale-110 shadow-[0_0_50px_rgba(255,255,255,0.15)] flex flex-col justify-between relative z-10" data-aos="zoom-in" data-aos-duration="1000">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-ryfaqGreen px-4 py-1 rounded-full text-xs font-black">الأكثر توفيراً</div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-6">اشتراك 6 شهور</h4>
+                        <div class="mb-6">
+                            <span class="text-6xl font-black">10,000</span>
+                            <span class="text-sm block mt-2 font-bold tracking-widest">ريال سعودي</span>
+                        </div>
+                    </div>
+                    <div class="h-1 w-full bg-white/30 rounded-full mt-6"></div>
+                </div>
+                
+                <div class="glass-card p-10 border-t-4 border-white/20 text-center flex flex-col justify-between" data-aos="flip-left" data-aos-delay="200">
+                    <div>
+                        <h4 class="text-xl font-bold mb-6 opacity-70">اشتراك سنة</h4>
+                        <div class="mb-6">
+                            <span class="text-5xl font-black">20,000</span>
+                            <span class="text-sm block mt-2 font-bold tracking-widest">ريال سعودي</span>
+                        </div>
+                    </div>
+                    <div class="h-1 w-full bg-white/10 rounded-full mt-6"></div>
+                </div>
+            </div>
+            
+            <div class="glass-card p-6 border-r-4 border-white/40 max-w-2xl mx-auto" data-aos="fade-up">
+                <p class="text-center italic opacity-90 text-sm leading-relaxed">
+                    ملاحظة هامة: يتم اختبار المحتويات الإعلانية وتقييمها بشكل مستمر، ويتم بناء محتوى إعلاني جديد اعتماداً على تحليل البيانات لضمان أفضل نتائج.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+        <footer class="pt-24 pb-16 text-center space-y-12 relative" data-aos="fade-up">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+            
+            <div class="flex flex-col items-center">
+                <div class="relative mb-6">
+                    <img src="https://i.ibb.co/wZFBB0zZ/file.jpg" alt="Ryfaq Logo Footer" class="w-28 h-28 logo-square shadow-2xl border-2 border-white/10 animate-float">
+                </div>
+                <p class="text-2xl font-black tracking-widest uppercase">RYFAQ AGENCY</p>
+                <div class="flex items-center gap-2 mt-2 text-white/60">
+                    <span>966539186252</span>
+                    <span>•</span>
+                    <span>ryfaq.sa</span>
+                </div>
+            </div>
+            
+            <div class="pt-10 border-t border-white/5 opacity-50 text-xs tracking-widest uppercase">
+                <p>جميع الحقوق محفوظة لدى **Ryfaq agency** © 2026</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Initialize AOS with more dynamic settings
+        AOS.init({
+            duration: 800,
+            once: false, // Allow animation on scroll up/down
+            mirror: true,
+            easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+        });
+
+        // Scroll Progress Logic
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+        });
+
+        // --- CHART CONFIGURATION ---
+
+        function wrapLabel(label) {
+            if (typeof label !== 'string' || label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= 16) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        window.onload = function() {
+            const ctx = document.getElementById('seoMetricsChart').getContext('2d');
+            
+            // Set chart font defaults
+            Chart.defaults.font.family = 'Cairo';
+            Chart.defaults.color = '#ffffff';
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'روابط خلفية',
+                        'تحسين منتجات',
+                        'تصاميم جرافيك',
+                        'فيديوهات تسويقية',
+                        'مقالات شهرية'
+                    ].map(wrapLabel),
+                    datasets: [{
+                        label: 'الإنتاج الشهري',
+                        data: [100, 50, 24, 9, 4],
+                        backgroundColor: function(context) {
+                            const chart = context.chart;
+                            const {ctx, chartArea} = chart;
+                            if (!chartArea) return null;
+                            const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                            gradient.addColorStop(0, 'rgba(255, 255, 255, 0.1)');
+                            gradient.addColorStop(1, 'rgba(255, 255, 255, 0.9)');
+                            return gradient;
+                        },
+                        borderRadius: 8,
+                        barThickness: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            padding: 12,
+                            titleFont: { size: 14, weight: 'bold' },
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    return Array.isArray(label) ? label.join(' ') : label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { 
+                            display: true, 
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { font: { size: 10 } }
+                        },
+                        y: {
+                            ticks: { 
+                                color: '#ffffff', 
+                                font: { size: 12, weight: '600' } 
+                            },
+                            grid: { display: false }
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
